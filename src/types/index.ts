@@ -1,4 +1,4 @@
-export type TableStatus = 'available' | 'in_use' | 'waiting' | 'completed' | 'on_hold'
+export type TableStatus = 'available' | 'in_use' | 'ordered' | 'waiting' | 'completed' | 'on_hold'
 
 export interface Table {
   id: string
@@ -82,5 +82,14 @@ export interface Payment {
 export interface MenuCategory {
   id: string
   name: string
+  displayOrder: number
+}
+
+export interface PopularItem {
+  id: string
+  menuItemId: string  // Reference to MenuItem
+  displayName: string
+  price: number
+  icon?: string       // Optional emoji/icon
   displayOrder: number
 }

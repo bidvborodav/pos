@@ -8,6 +8,9 @@
 ## Completed Features
 - ✅ Modern UI with 2025 best practices
 - ✅ Table management dashboard with status tracking
+- ✅ "Ordered" status for open checks
+- ✅ Popular items quick-add widget for upselling
+- ✅ Simple module-based order state management
 - ✅ Menu selection system with categories
 - ✅ Shopping cart with quantity management
 - ✅ Theme system (light/dark/system modes)
@@ -45,8 +48,16 @@
 - **Green** (#34C759): Available, ready, success states
 - **Orange** (#FF9500): Pending, attention needed, warnings
 - **Red** (#FF3B30): Errors, urgent actions
-- **Blue** (#007AFF): Information, neutral actions
+- **Blue** (#007AFF): Information, ordered/open check, neutral actions
 - **Gray**: Inactive, disabled, completed
+
+### Table Status Colors
+- `available` = Green (ready for guests)
+- `in_use` = Blue (guests seated, browsing)
+- `ordered` = Blue (order confirmed, open check)
+- `waiting` = Orange (order ready for serving)
+- `completed` = Gray (check closed)
+- `on_hold` = Red (requires attention)
 
 ### Touch Targets
 - **Minimum**: 48x48px (WCAG AA requirement)
@@ -75,9 +86,15 @@ All spacing must use: 4, 8, 12, 16, 24, 32, 48, 64, 80, 96px
 ## File Organization
 ```
 src/
-├── components/ui/    # Reusable UI components
+├── components/
+│   ├── ui/           # Reusable UI components (Button, Card)
+│   ├── PopularItemsWidget.tsx
+│   └── TableSelectorModal.tsx
 ├── pages/            # Route pages
-├── lib/              # Utilities (themes, utils)
+├── lib/
+│   ├── themes/       # Theme provider
+│   ├── orderStore.ts # Simple module state for orders
+│   └── utils.ts      # Utilities (cn, etc.)
 ├── types/            # TypeScript definitions
 ├── data/             # Mock data
 ├── hooks/            # Custom hooks (future)
@@ -110,6 +127,48 @@ import { cn } from "@/lib/utils"  // For className merging
 ```tsx
 import { useTheme } from "@/lib/themes/themeProvider"
 const { theme, setTheme, isDark } = useTheme()
+```
+
+### Order Store usage
+```tsx
+import * as orderStore from '../lib/orderStore'
+
+// Subscribe to changes
+useEffect(() => {
+  const unsubscribe = orderStore.subscribe(() => {
+    // Trigger re-render
+    setRefresh(prev => prev + 1)
+  })
+  return unsubscribe
+}, [])
+
+// Add item to table
+orderStore.addItemToTable(tableId, orderItem)
+
+// Get order total
+const total = orderStore.getTableTotal(tableId)
+```
+
+### Popular Items Widget
+```tsx
+<PopularItemsWidget
+  items={mockPopularItems}
+  onAddItem={(item) => {
+    setSelectedItem(item)
+    setModalOpen(true)
+  }}
+/>
+```
+
+### Table Selector Modal
+```tsx
+<TableSelectorModal
+  isOpen={isModalOpen}
+  onClose={() => setIsModalOpen(false)}
+  selectedItem={selectedPopularItem}
+  tables={activeTables}
+  onSelectTable={handleTableSelect}
+/>
 ```
 
 ## Accessibility Requirements

@@ -1,4 +1,4 @@
-import type { Table, MenuItem, MenuCategory } from '../types'
+import type { Table, MenuItem, MenuCategory, PopularItem } from '../types'
 
 export const mockTables: Table[] = [
   {
@@ -35,7 +35,7 @@ export const mockTables: Table[] = [
     id: '5',
     number: 5,
     capacity: 2,
-    status: 'completed',
+    status: 'ordered',
     guestCount: 2,
     updatedAt: new Date(Date.now() - 5 * 60 * 1000), // 5 minutes ago
   },
@@ -179,5 +179,36 @@ export const mockMenuItems: MenuItem[] = [
     price: 4.99,
     category: 'Desserts',
     isActive: true,
+  },
+]
+
+export const mockPopularItems: PopularItem[] = [
+  {
+    id: 'p1',
+    menuItemId: '6',
+    displayName: 'Fries',
+    price: 4.99,
+    displayOrder: 1,
+  },
+  {
+    id: 'p2',
+    menuItemId: '9',
+    displayName: 'Soft Drink',
+    price: 2.99,
+    displayOrder: 2,
+  },
+  {
+    id: 'p3',
+    menuItemId: '2',
+    displayName: 'Garlic Bread',
+    price: 5.99,
+    displayOrder: 3,
+  },
+  {
+    id: 'p4',
+    menuItemId: '10',
+    displayName: 'Dessert',
+    price: 7.99,
+    displayOrder: 4,
   },
 ]
