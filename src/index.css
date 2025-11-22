@@ -1,0 +1,236 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== ROOT CSS VARIABLES FOR THEMING ===== */
+
+:root {
+  /* ===== Color Palette (Apple HIG inspired) ===== */
+  --primary: 12 140 60;          /* Green #0C8C3C */
+  --primary-foreground: 255 255 255;
+  --secondary: 255 149 0;        /* Orange #FF9500 */
+  --secondary-foreground: 255 255 255;
+  --destructive: 255 59 48;      /* Red #FF3B30 */
+  --destructive-foreground: 255 255 255;
+
+  /* ===== Semantic Colors ===== */
+  --success: 52 199 89;          /* #34C759 - Green */
+  --warning: 255 149 0;          /* #FF9500 - Orange */
+  --error: 255 59 48;            /* #FF3B30 - Red */
+  --info: 0 122 255;             /* #007AFF - Blue */
+
+  /* ===== Neutral Scale ===== */
+  --background: 255 255 255;
+  --foreground: 0 0 0;
+  --muted: 142 142 147;
+  --muted-foreground: 255 255 255;
+  --accent: 0 122 255;
+  --accent-foreground: 255 255 255;
+  --card: 255 255 255;
+  --card-foreground: 0 0 0;
+  --popover: 255 255 255;
+  --popover-foreground: 0 0 0;
+  --border: 229 229 234;         /* Subtle gray */
+  --input: 255 255 255;
+  --ring: 0 122 255;
+
+  /* ===== Spacing (8pt grid) ===== */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+  --spacing-3xl: 64px;
+
+  /* ===== Border Radius (Apple HIG compliant) ===== */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --radius-full: 9999px;
+
+  /* ===== Typography ===== */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Helvetica Neue", sans-serif;
+
+  /* ===== Shadow System ===== */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.1);
+
+  /* ===== Touch & Interaction ===== */
+  --tap-highlight: rgba(0, 0, 0, 0.05);
+  --focus-ring-width: 2px;
+  --focus-ring-color: rgb(var(--ring));
+  --transition-fast: 150ms ease-in-out;
+  --transition-base: 200ms ease-in-out;
+  --transition-slow: 300ms ease-in-out;
+
+  /* ===== Component Sizing (Touch-optimized) ===== */
+  --touch-target-min: 48px;
+  --touch-target-comfortable: 56px;
+  --button-height-sm: 40px;
+  --button-height-base: 48px;
+  --button-height-lg: 56px;
+}
+
+/* ===== DARK MODE ===== */
+
+[data-theme="dark"],
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: 0 0 0;
+    --foreground: 255 255 255;
+    --card: 28 28 30;
+    --card-foreground: 255 255 255;
+    --popover: 28 28 30;
+    --popover-foreground: 255 255 255;
+    --muted: 99 99 102;
+    --muted-foreground: 255 255 255;
+    --border: 58 58 60;
+    --input: 28 28 30;
+    --accent: 10 132 255;
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.5);
+    --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.6);
+  }
+}
+
+/* ===== HIGH CONTRAST MODE ===== */
+
+@media (prefers-contrast: more) {
+  :root {
+    --primary: 0 100 0;           /* Darker green */
+    --secondary: 255 128 0;       /* Darker orange */
+    --border: 0 0 0;              /* Black borders */
+    --focus-ring-width: 3px;
+  }
+}
+
+/* ===== REDUCED MOTION ===== */
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-fast: 0ms;
+    --transition-base: 0ms;
+    --transition-slow: 0ms;
+  }
+
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ===== BASE LAYER CUSTOMIZATION ===== */
+
+@layer base {
+  * {
+    border-color: rgb(var(--border));
+  }
+
+  body {
+    background-color: white;
+    color: black;
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: var(--tap-highlight);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  [data-theme="dark"] body {
+    background-color: black;
+    color: white;
+  }
+
+  /* Touch-friendly focus states */
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: var(--focus-ring-width) solid var(--focus-ring-color);
+    outline-offset: 2px;
+  }
+
+  /* Remove default focus for mouse users */
+  button:focus:not(:focus-visible),
+  a:focus:not(:focus-visible) {
+    outline: none;
+  }
+}
+
+/* ===== COMPONENT LAYER ===== */
+
+@layer components {
+  /* Touch-optimized button */
+  .btn {
+    @apply min-h-touch-target min-w-touch-target px-lg py-md rounded-apple-md font-medium;
+    @apply transition-all duration-base;
+    @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2;
+    touch-action: manipulation;
+    user-select: none;
+  }
+
+  .btn-primary {
+    @apply bg-[rgb(var(--success))] text-white hover:opacity-90 active:opacity-80;
+  }
+
+  .btn-secondary {
+    @apply bg-[rgb(var(--warning))] text-white hover:opacity-90 active:opacity-80;
+  }
+
+  .btn-destructive {
+    @apply bg-[rgb(var(--error))] text-white hover:opacity-90 active:opacity-80;
+  }
+
+  .btn-ghost {
+    @apply bg-transparent text-[rgb(var(--foreground))] hover:bg-[rgb(var(--muted)/0.1)];
+  }
+
+  /* Card component */
+  .card {
+    @apply bg-white rounded-apple-lg shadow-apple-md p-lg;
+    @apply border border-[rgb(var(--border))];
+  }
+
+  [data-theme="dark"] .card {
+    @apply bg-[rgb(var(--card))];
+  }
+
+  /* Input component */
+  .input {
+    @apply min-h-touch-target px-md rounded-apple-md;
+    @apply border border-[rgb(var(--border))] bg-white;
+    @apply focus:outline-none focus:ring-2 focus:ring-[rgb(var(--ring))];
+  }
+
+  [data-theme="dark"] .input {
+    @apply bg-[rgb(var(--input))] text-white;
+  }
+}
+
+/* ===== UTILITIES LAYER ===== */
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .touch-action-none {
+    touch-action: none;
+  }
+
+  .touch-action-pan-x {
+    touch-action: pan-x;
+  }
+
+  .touch-action-pan-y {
+    touch-action: pan-y;
+  }
+}
