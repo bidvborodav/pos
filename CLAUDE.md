@@ -10,6 +10,8 @@
 - ✅ Table management dashboard with status tracking
 - ✅ "Ordered" status for open checks
 - ✅ Popular items quick-add widget for upselling
+- ✅ **Role-based OrderWidget system** (XL, L, M, S sizes)
+- ✅ Order management interface with configurable views
 - ✅ Simple module-based order state management
 - ✅ Menu selection system with categories
 - ✅ Shopping cart with quantity management
@@ -88,14 +90,20 @@ All spacing must use: 4, 8, 12, 16, 24, 32, 48, 64, 80, 96px
 src/
 ├── components/
 │   ├── ui/           # Reusable UI components (Button, Card)
+│   ├── OrderWidget.tsx         # Main order display component
+│   ├── OrderHeader.tsx         # Order header with size selector
+│   ├── OrderItemsList.tsx      # Order items display
+│   ├── OrderSummary.tsx        # Order totals
+│   ├── OrderActions.tsx        # Order action buttons
 │   ├── PopularItemsWidget.tsx
 │   └── TableSelectorModal.tsx
 ├── pages/            # Route pages
 ├── lib/
 │   ├── themes/       # Theme provider
 │   ├── orderStore.ts # Simple module state for orders
+│   ├── orderWidgetConfig.ts # Role-based widget config
 │   └── utils.ts      # Utilities (cn, etc.)
-├── types/            # TypeScript definitions
+├── types/            # TypeScript definitions (includes UserRole, OrderWidgetSize)
 ├── data/             # Mock data
 ├── hooks/            # Custom hooks (future)
 └── index.css         # Global styles + CSS variables
@@ -170,6 +178,46 @@ const total = orderStore.getTableTotal(tableId)
   onSelectTable={handleTableSelect}
 />
 ```
+
+### OrderWidget (Role-Based Order Display)
+```tsx
+import { OrderWidget } from '../components/OrderWidget'
+
+// Waiter view - default for order management page
+<OrderWidget
+  tableId="5"
+  role="waiter"           // kitchen | visitor | manager | waiter
+  allowUserResize={true}  // Allow size selection
+/>
+
+// Kitchen display - locked to XL, read-only
+<OrderWidget
+  tableId="5"
+  role="kitchen"
+  allowUserResize={false}  // Fixed size
+/>
+
+// Customer receipt - minimal view
+<OrderWidget
+  tableId="5"
+  role="visitor"
+  allowUserResize={false}
+/>
+```
+
+**Size Variants:**
+- **XL** (Extra Large): Full details with descriptions, timestamps, modifiers
+- **L** (Large): Detailed view without verbose descriptions
+- **M** (Medium): Standard service view with essentials
+- **S** (Small): Minimal compact view
+
+**Role Configurations:**
+- `kitchen`: XL/L sizes, no prices, shows cooking details, read-only
+- `visitor`: S size only, minimal guest-facing view, read-only
+- `manager`: XL/L/M sizes, shows cost breakdown and analytics, editable
+- `waiter`: L/M/S sizes, balanced service view, fully editable
+
+See `docs/plans/2025-11-22-order-widget-design.md` for complete specifications.
 
 ## Accessibility Requirements
 - All interactive elements must have aria-labels

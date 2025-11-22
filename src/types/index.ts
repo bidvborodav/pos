@@ -93,3 +93,19 @@ export interface PopularItem {
   icon?: string       // Optional emoji/icon
   displayOrder: number
 }
+
+// OrderWidget types
+export type UserRole = 'kitchen' | 'visitor' | 'manager' | 'waiter'
+export type OrderWidgetSize = 'XL' | 'L' | 'M' | 'S'
+
+export interface OrderWidgetConfig {
+  role: UserRole
+  defaultSize: OrderWidgetSize
+  allowedSizes: OrderWidgetSize[]
+  showPrices: boolean
+  showModifiers: boolean
+  showNotes: boolean
+  showCostBreakdown: boolean
+  showTimestamps: boolean
+  allowEdit: boolean
+}
